@@ -215,6 +215,24 @@ function Vista({
           <a href={`/poroteos/${poroteo.id}/ia`}>Recargá la página</a> para ver la última versión.
         </p>
       )}
+      {hayPrediccion && prediccion.resumen?.analistaNoDisponible && (
+        <div className={styles.avisoAntecedentes} role="status">
+          <strong>La IA que lee el proyecto no respondió a tiempo</strong> (el servicio gratuito
+          está saturado). Esta estimación usa solo el historial de votaciones. Probá volver a
+          estimar en unos minutos.
+          {puedeEditar && (
+            <Button
+              size="sm"
+              variant="primary"
+              loading={generar.isPending}
+              disabled={generar.isPending || conflicto}
+              onClick={() => generar.mutate({ version: poroteo.version, supuestos })}
+            >
+              Volver a estimar
+            </Button>
+          )}
+        </div>
+      )}
       {hayPrediccion && prediccion.resumen?.antecedentes?.sinAntecedentes && (
         <div className={styles.avisoAntecedentes} role="status">
           <strong>No hay votaciones parecidas a este proyecto en el historial.</strong> La

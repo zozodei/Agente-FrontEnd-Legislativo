@@ -459,6 +459,7 @@ export interface ResumenPrediccion {
   };
   explicaciones: { fuente: 'llm' | 'plantilla'; llm: boolean; errores?: number };
   analisisBloques?: AnalisisBloques | null;
+  analistaNoDisponible?: boolean;
   msPrediccion: number;
 }
 
